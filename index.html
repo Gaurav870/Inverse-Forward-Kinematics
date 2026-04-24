@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inverse and Forward Kinematics Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Robot Arm Kinematics Calculator</h1>
+            <p>Forward and inverse kinematics with 3D visualization</p>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <div class="panel-section">
+                    <h2>Configuration</h2>
+                    <div class="form-group">
+                        <label for="dofSelect">Degrees of Freedom (DOF):</label>
+                        <select id="dofSelect">
+                            <option value="1">1-DOF</option>
+                            <option value="2">2-DOF</option>
+                            <option value="3" selected>3-DOF</option>
+                            <option value="4">4-DOF</option>
+                            <option value="5">5-DOF</option>
+                            <option value="6">6-DOF</option>
+                            <option value="7">7-DOF</option>
+                            <option value="8">8-DOF</option>
+                            <option value="9">9-DOF</option>
+                            <option value="10">10-DOF</option>
+                        </select>
+                    </div>
+                    <p>Supports 1 to 10 joints. Extra joints now participate in both calculations and rendering.</p>
+                    <button id="applyDOF" class="btn btn-primary">Apply DOF</button>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Joint Configuration</h2>
+                    <div id="jointsContainer"></div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Calculation Mode</h2>
+                    <div class="mode-buttons">
+                        <button id="forwardBtn" class="btn btn-mode active">Forward Kinematics</button>
+                        <button id="inverseBtn" class="btn btn-mode">Inverse Kinematics</button>
+                    </div>
+                </div>
+
+                <div id="forwardKinSection" class="panel-section">
+                    <h2>Joint Angles</h2>
+                    <div id="angleSliders"></div>
+                    <button id="calculateFK" class="btn btn-primary">Calculate Forward</button>
+                </div>
+
+                <div id="inverseKinSection" class="panel-section" style="display:none;">
+                    <h2>Target End-Effector Position</h2>
+                    <div class="form-group">
+                        <label for="targetX">Target X:</label>
+                        <input type="number" id="targetX" value="200" step="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="targetY">Target Y:</label>
+                        <input type="number" id="targetY" value="100" step="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="targetZ">Target Z:</label>
+                        <input type="number" id="targetZ" value="0" step="10">
+                    </div>
+                    <button id="calculateIK" class="btn btn-primary">Calculate Inverse</button>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Session Management</h2>
+                    <button id="saveSession" class="btn btn-success">Save Session</button>
+                    <button id="loadSession" class="btn btn-info">Load Session</button>
+                    <button id="clearSession" class="btn btn-danger">Clear Cache</button>
+                </div>
+            </div>
+
+            <div class="visualization-panel">
+                <div class="canvas-container">
+                    <canvas id="canvas3D"></canvas>
+                    <div class="canvas-info">
+                        <p>Drag to rotate | Scroll to zoom | Double-click to reset</p>
+                    </div>
+                </div>
+
+                <div class="results-panel">
+                    <h2>Calculation Results</h2>
+                    <div id="resultsContainer" class="results-content">
+                        <p class="placeholder">Results will appear here...</p>
+                    </div>
+                    <div id="calculationSteps" class="calculation-steps">
+                        <h3>Calculation Steps</h3>
+                        <div id="stepsContainer" class="steps-content">
+                            <p class="placeholder">Steps will appear here...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Tip: Configurations are saved in browser local storage after each calculation.</p>
+        </footer>
+    </div>
+
+    <script src="kinematics.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>
